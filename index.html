@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduRate Pro - Maktab Baholash Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a84ff%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 font-size=%2714%27 fill=%27white%27 font-family=%27Arial%27%3EEP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer bg-one"></div>
+  <div class="bg-layer bg-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-icon">EP</div>
+        <div>
+          <h1>EduRate Pro</h1>
+          <p>School Assessment Suite</p>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-target="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-target="students">
+          <span>Students</span>
+        </button>
+        <button class="nav-item" data-target="subjects">
+          <span>Subjects</span>
+        </button>
+        <button class="nav-item" data-target="grades">
+          <span>Grades</span>
+        </button>
+        <button class="nav-item" data-target="analytics">
+          <span>Analytics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn secondary" id="seedDataBtn">Demo Data</button>
+        <button class="btn danger" id="clearAllBtn">Clear</button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <h2 id="sectionTitle">Dashboard</h2>
+          <p>Maktab oquvchilarini fanlar boyicha baholang</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn primary" id="exportBtn">Export CSV</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="dashboard">
+          <div class="stats-grid">
+            <article class="card stat-card glass">
+              <p>Total Students</p>
+              <h3 id="totalStudents">0</h3>
+            </article>
+            <article class="card stat-card glass">
+              <p>Total Subjects</p>
+              <h3 id="totalSubjects">0</h3>
+            </article>
+            <article class="card stat-card glass">
+              <p>Overall Average</p>
+              <h3 id="overallAverage">0%</h3>
+            </article>
+            <article class="card stat-card glass">
+              <p>Top Performer</p>
+              <h3 id="topPerformer">-</h3>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Top 5 Students</h3>
+              </div>
+              <div id="topStudentsList" class="stack-list"></div>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Subject Performance</h3>
+              </div>
+              <div id="subjectBars" class="bar-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="students">
+          <div class="split-grid">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Add Student</h3>
+              </div>
+              <form id="studentForm" class="form-grid">
+                <label>
+                  Full Name
+                  <input type="text" id="studentName" placeholder="Ali Valiyev" required />
+                </label>
+                <label>
+                  Class
+                  <input type="text" id="studentClass" placeholder="8-A" required />
+                </label>
+                <label>
+                  Student ID
+                  <input type="text" id="studentCode" placeholder="optional" />
+                </label>
+                <button class="btn primary" type="submit">Save Student</button>
+              </form>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Students</h3>
+                <input id="studentSearch" class="mini-input" type="search" placeholder="Search student" />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Class</th>
+                      <th>ID</th>
+                      <th>Average</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="subjects">
+          <div class="split-grid">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Add Subject</h3>
+              </div>
+              <form id="subjectForm" class="form-grid">
+                <label>
+                  Subject Name
+                  <input type="text" id="subjectName" placeholder="Mathematics" required />
+                </label>
+                <label>
+                  Teacher
+                  <input type="text" id="subjectTeacher" placeholder="M. Karimov" required />
+                </label>
+                <button class="btn primary" type="submit">Save Subject</button>
+              </form>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Subjects</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>Teacher</th>
+                      <th>Average</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="subjectTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="grades">
+          <div class="split-grid grades-layout">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Add Grade</h3>
+              </div>
+              <form id="gradeForm" class="form-grid">
+                <label>
+                  Student
+                  <select id="gradeStudent" required></select>
+                </label>
+                <label>
+                  Subject
+                  <select id="gradeSubject" required></select>
+                </label>
+                <label>
+                  Term
+                  <select id="gradeTerm" required>
+                    <option value="Quarter 1">Quarter 1</option>
+                    <option value="Quarter 2">Quarter 2</option>
+                    <option value="Quarter 3">Quarter 3</option>
+                    <option value="Quarter 4">Quarter 4</option>
+                    <option value="Final">Final</option>
+                  </select>
+                </label>
+                <label>
+                  Score (0-100)
+                  <input type="number" id="gradeScore" min="0" max="100" required />
+                </label>
+                <label>
+                  Comment
+                  <input type="text" id="gradeComment" placeholder="Optional note" />
+                </label>
+                <button class="btn primary" type="submit">Save Grade</button>
+              </form>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head filters-head">
+                <h3>Gradebook</h3>
+                <div class="filters">
+                  <input id="gradeSearch" class="mini-input" type="search" placeholder="Search" />
+                  <select id="filterSubject" class="mini-input"></select>
+                  <select id="filterTerm" class="mini-input">
+                    <option value="all">All Terms</option>
+                    <option value="Quarter 1">Quarter 1</option>
+                    <option value="Quarter 2">Quarter 2</option>
+                    <option value="Quarter 3">Quarter 3</option>
+                    <option value="Quarter 4">Quarter 4</option>
+                    <option value="Final">Final</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Subject</th>
+                      <th>Term</th>
+                      <th>Score</th>
+                      <th>Grade</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradeTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="analytics">
+          <div class="dashboard-grid">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Class Averages</h3>
+              </div>
+              <div id="classAverages" class="stack-list"></div>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Recent Activity</h3>
+              </div>
+              <div id="recentActivity" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav glass" id="mobileNav">
+        <button class="nav-item active" data-target="dashboard">Dashboard</button>
+        <button class="nav-item" data-target="students">Students</button>
+        <button class="nav-item" data-target="subjects">Subjects</button>
+        <button class="nav-item" data-target="grades">Grades</button>
+        <button class="nav-item" data-target="analytics">Analytics</button>
+      </nav>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
